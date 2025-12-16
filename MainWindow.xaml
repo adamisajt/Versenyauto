@@ -1,0 +1,191 @@
+﻿<Window x:Class="Versenyauto.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="versenyauto" Height="520" Width="950"
+        Background="#111827">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="hatterecset" Color="#111827"/>
+        <SolidColorBrush x:Key="felulet_ecset"    Color="#1F2937"/>
+        <SolidColorBrush x:Key="szoveg_ecset"       Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="alszoveg_ecset"    Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="kiemelo_ecset"     Color="#3B82F6"/>
+        <SolidColorBrush x:Key="kiemelo_gyenge_ecset" Color="#2563EB"/>
+
+        <Style x:Key="fo_gomb_stilus" TargetType="Button">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Foreground" Value="{StaticResource szoveg_ecset}"/>
+            <Setter Property="Background" Value="{StaticResource kiemelo_ecset}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource kiemelo_gyenge_ecset}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.4"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="auto_gomb_stilus" TargetType="Button">
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Foreground" Value="{StaticResource szoveg_ecset}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="kartya_szegely_stilus" TargetType="Border">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Background" Value="{StaticResource felulet_ecset}"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16" Background="{StaticResource hatterecset}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="260" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.ColumnSpan="2" Style="{StaticResource kartya_szegely_stilus}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Margin="4,0,4,8"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Top">
+                    <StackPanel Width="220" Margin="0,0,16,0">
+                        <Button Name="indit_gomb"
+                                Style="{StaticResource fo_gomb_stilus}"
+                                Content="inditas"
+                                Click="indit_gomb_Click"/>
+                        <Button Name="auto4_leptet_gomb"
+                                Style="{StaticResource fo_gomb_stilus}"
+                                Content="auto 4 leptetese"
+                                Click="auto4_leptet_gomb_Click"/>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Text="versenyido:"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource alszoveg_ecset}"/>
+                        <TextBlock Name="eltelt_szoveg"
+                                   Text="0,00 s"
+                                   Margin="0,0,0,12"
+                                   Foreground="{StaticResource szoveg_ecset}"/>
+                        <TextBlock Text="eredmenyek:"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource alszoveg_ecset}"/>
+                        <ListBox x:Name="eredmeny_lista"
+                                 Height="90"
+                                 Background="{StaticResource hatterecset}"
+                                 BorderBrush="{StaticResource felulet_ecset}"
+                                 Foreground="{StaticResource szoveg_ecset}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Canvas Name="versenypalya"
+                        Grid.Row="1"
+                        Margin="4,4,4,0"
+                        Height="260"
+                        Background="{StaticResource felulet_ecset}">
+
+                    <Line X1="0" Y1="70"
+                          X2="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Canvas}}"
+                          Y2="70"
+                          Stroke="White"
+                          StrokeThickness="1.5"
+                          StrokeDashArray="6,4"
+                          Opacity="0.6"/>
+                    <Line X1="0" Y1="140"
+                          X2="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Canvas}}"
+                          Y2="140"
+                          Stroke="White"
+                          StrokeThickness="1.5"
+                          StrokeDashArray="6,4"
+                          Opacity="0.6"/>
+                    <Line X1="0" Y1="210"
+                          X2="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Canvas}}"
+                          Y2="210"
+                          Stroke="White"
+                          StrokeThickness="1.5"
+                          StrokeDashArray="6,4"
+                          Opacity="0.6"/>
+
+                    <Rectangle Canvas.Left="6" Canvas.Top="10"
+                               Width="3"
+                               Height="240"
+                               Fill="White"
+                               Opacity="0.9"/>
+                    <Rectangle Name="celvonal"
+                               Canvas.Left="800"
+                               Canvas.Top="10"
+                               Width="8"
+                               Height="240"
+                               Fill="{StaticResource kiemelo_ecset}"/>
+
+                    <Button Name="auto1_gomb"
+                            Style="{StaticResource auto_gomb_stilus}"
+                            Background="{StaticResource kiemelo_gyenge_ecset}"
+                            Canvas.Left="10"
+                            Canvas.Top="20"
+                            Canvas.ZIndex="5"
+                            Content="auto 1"/>
+                    <Button Name="auto2_gomb"
+                            Style="{StaticResource auto_gomb_stilus}"
+                            Background="{StaticResource kiemelo_ecset}"
+                            Canvas.Left="10"
+                            Canvas.Top="90"
+                            Canvas.ZIndex="5"
+                            Content="auto 2"/>
+                    <Button Name="auto3_gomb"
+                            Style="{StaticResource auto_gomb_stilus}"
+                            Background="{StaticResource kiemelo_ecset}"
+                            Opacity="0.7"
+                            Canvas.Left="10"
+                            Canvas.Top="160"
+                            Canvas.ZIndex="5"
+                            Content="auto 3"/>
+                    <Button Name="auto4_gomb"
+                            Style="{StaticResource auto_gomb_stilus}"
+                            Background="{StaticResource kiemelo_ecset}"
+                            Opacity="0.5"
+                            Canvas.Left="10"
+                            Canvas.Top="230"
+                            Canvas.ZIndex="5"
+                            Content="versenyzo"/>
+                </Canvas>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
